@@ -526,11 +526,80 @@
     else if (!drawer.hidden) closeDrawer();
   });
 
-  /* ---------- 7. Light / Dark Theme Toggle ---------- */
+  /* ---------- 7. Hero Specimen Monitor Channel Switcher ---------- */
+  const MONITOR_CHANNELS = {
+    "daily-english": {
+      ch: "CH.01 · DAILY ENGLISH",
+      dotCls: "led-dot led-cobalt",
+      accentVar: "var(--sig-cobalt)",
+      tag: "AI VOICE PWA · 2026",
+      title: "Daily English 商业级 AI 口语产品",
+      desc: "从单用户练习页到带连续剧情、实时 AI 语音陪练与防积压调度的商业级英语口语产品。",
+      meta: "React · Gemini Live · 10P"
+    },
+    "festival-hmi": {
+      ch: "CH.02 · FESTIVAL HMI",
+      dotCls: "led-dot led-teal",
+      accentVar: "var(--sig-teal)",
+      tag: "AUTOMOTIVE HMI · 2025",
+      title: "车机节日彩蛋系统交互规范",
+      desc: "在中控与副驾双屏定义叠加边界、相对层级与 L1–L4 系统事件仲裁规则，面向 6 个节日统一规划。",
+      meta: "双屏线框 · L1–L4 微件 · 5P"
+    },
+    "hmi-case03": {
+      ch: "CH.03 · COCKPIT SYSTEM",
+      dotCls: "led-dot led-amber",
+      accentVar: "var(--sig-amber)",
+      tag: "SYSTEM COMPONENT · 2026.12",
+      title: "量产车机精选（天气跨屏 / 控制中心）",
+      desc: "天气小窗多方案采纳上线；按产品功能优先级定义不同车型配置的槽位自动补位与控件一致性。",
+      meta: "天气小窗 · 槽位补位规范"
+    }
+  };
+
+  const monCh = document.getElementById("monCh");
+  const monDot = document.getElementById("monDot");
+  const monTag = document.getElementById("monTag");
+  const monTitle = document.getElementById("monTitle");
+  const monDesc = document.getElementById("monDesc");
+  const monMeta = document.getElementById("monMeta");
+  const monOpenBtn = document.getElementById("monOpenBtn");
+  const chKeys = document.querySelectorAll(".ch-key[data-ch]");
+
+  function selectMonitorChannel(caseId) {
+    const item = MONITOR_CHANNELS[caseId];
+    if (!item || !monCh) return;
+    monCh.textContent = item.ch;
+    monCh.style.color = item.accentVar;
+    monDot.className = item.dotCls;
+    monTag.textContent = item.tag;
+    monTitle.textContent = item.title;
+    monDesc.textContent = item.desc;
+    monMeta.textContent = item.meta;
+    monOpenBtn.dataset.case = caseId;
+    monOpenBtn.style.color = item.accentVar;
+    chKeys.forEach((btn) => {
+      const active = btn.dataset.ch === caseId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  chKeys.forEach((btn) => {
+    btn.addEventListener("click", () => selectMonitorChannel(btn.dataset.ch));
+  });
+
+  document.querySelectorAll(".work-item[data-case]").forEach((row) => {
+    row.addEventListener("mouseenter", () => {
+      if (MONITOR_CHANNELS[row.dataset.case]) selectMonitorChannel(row.dataset.case);
+    });
+  });
+
+  /* ---------- 8. Light / Dark Theme Toggle ---------- */
   const btnTheme = document.getElementById("btnTheme");
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    btnTheme.textContent = theme === "light" ? "深色剧场" : "画廊纯白";
+    btnTheme.textContent = theme === "light" ? "钛黑暗房" : "白瓷纯白";
     try { localStorage.setItem("jade_folio_theme", theme); } catch (_) {}
   }
 
@@ -544,5 +613,6 @@
     applyTheme(current === "light" ? "dark" : "light");
   });
 
+  selectMonitorChannel("daily-english");
   switchStage("clean-reading");
 })();
