@@ -2,7 +2,55 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  /* ---------- 1. Clean Reading Real Screenshot Slider ---------- */
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 1. Single-Focus Showcase Stage Switcher ---------- */
+  const railButtons = document.querySelectorAll(".rail-item[data-stage]");
+  const stageDetailBtn = document.getElementById("stageDetailBtn");
+  const detailLabels = {
+    "clean-reading": "展开 Clean Reading 5 张实机与设计取舍 →",
+    "obsidian-home": "展开 一页日常 实机封面与主题全貌 →",
+    "ai-coach": "展开 AI Coach 3 张架构矢量图 →"
+  };
+
+  let synthTimers = [];
+  let synthIdx = 0;
+
+  function clearSynthTimers() {
+    synthTimers.forEach((id) => { clearTimeout(id); clearInterval(id); });
+    synthTimers = [];
+  }
+
+  function switchStage(stageId) {
+    if (stageId !== "obsidian-home") clearSynthTimers();
+
+    railButtons.forEach((btn) => {
+      const active = btn.dataset.stage === stageId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    document.querySelectorAll(".stage-panel").forEach((panel) => {
+      const active = panel.id === `panel-${stageId}`;
+      panel.hidden = !active;
+      panel.classList.toggle("active", active);
+    });
+
+    if (stageDetailBtn) {
+      stageDetailBtn.dataset.case = stageId;
+      stageDetailBtn.textContent = detailLabels[stageId] || "展开完整图库与设计取舍 →";
+    }
+  }
+
+  railButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.stage;
+      switchStage(next);
+      if (next === "obsidian-home") runSynthAnimation(synthIdx);
+    });
+  });
+
+  /* ---------- 2. Stage 01: Clean Reading Real Screenshot Slider ---------- */
   const crSlider = document.getElementById("crSlider");
   const crCompare = document.getElementById("crCompare");
   const crPercent = document.getElementById("crPercent");
@@ -14,37 +62,7 @@
     });
   }
 
-  /* ---------- 2. Daily English Live Voice State Machine ---------- */
-  const voiceOrder = ["idle", "listening", "speaking", "interrupted"];
-  let voiceIdx = 0;
-
-  function setVoiceState(key) {
-    const s = DATA.voiceStates[key];
-    if (!s) return;
-    voiceIdx = voiceOrder.indexOf(key);
-    document.getElementById("voiceBadge").textContent = s.badge;
-    document.getElementById("voiceTimer").textContent = s.timer;
-    document.getElementById("voiceCaption").textContent = s.caption;
-    document.getElementById("voiceOrb").className = "orb-btn " + s.cls;
-    [1, 2, 3].forEach((n, i) => {
-      document.getElementById("chip" + n).classList.toggle("hit", Boolean(s.chips[i]));
-    });
-    document.querySelectorAll("[data-vstate]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.vstate === key);
-    });
-  }
-
-  const voiceOrb = document.getElementById("voiceOrb");
-  if (voiceOrb) {
-    voiceOrb.addEventListener("click", () => {
-      setVoiceState(voiceOrder[(voiceIdx + 1) % voiceOrder.length]);
-    });
-  }
-  document.querySelectorAll("[data-vstate]").forEach((btn) => {
-    btn.addEventListener("click", () => setVoiceState(btn.dataset.vstate));
-  });
-
-  /* ---------- 3. 一页日常 AI Synthesis Process (Streaming) ---------- */
+  /* ---------- 3. Stage 02: 一页日常 AI Synthesis Process ---------- */
   const synthNoteA = document.getElementById("synthNoteA");
   const synthNoteB = document.getElementById("synthNoteB");
   const synthDot = document.getElementById("synthDot");
@@ -56,15 +74,6 @@
   const aiGenBadge = document.getElementById("aiGenBadge");
   const btnRunSynth = document.getElementById("btnRunSynth");
   const btnSwitchSynth = document.getElementById("btnSwitchSynth");
-
-  let synthIdx = 0;
-  let synthTimers = [];
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function clearSynthTimers() {
-    synthTimers.forEach((id) => { clearTimeout(id); clearInterval(id); });
-    synthTimers = [];
-  }
 
   function renderSynthInstant(idx) {
     clearSynthTimers();
@@ -114,7 +123,7 @@
       synthNoteB.classList.add("scanning");
       aiGenBadge.textContent = "关联交集…";
       synthStatusText.textContent = `Step 2/3 · ${item.linkHint}`;
-    }, 380));
+    }, 360));
 
     synthTimers.push(setTimeout(() => {
       aiGenBadge.textContent = "流式生成中";
@@ -139,9 +148,9 @@
         } else {
           synthText.innerHTML = `${full.slice(0, pos)}<span class="synth-caret" aria-hidden="true"></span>`;
         }
-      }, 26);
+      }, 24);
       synthTimers.push(iv);
-    }, 860));
+    }, 820));
   }
 
   if (synthNoteA && DATA.homeSyntheses) {
@@ -153,23 +162,7 @@
     });
   }
 
-  /* ---------- 4. 车机节日彩蛋 HMI Event Arbiter ---------- */
-  document.querySelectorAll("[data-hmi]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const s = DATA.hmiStates[btn.dataset.hmi];
-      if (!s) return;
-      document.getElementById("hmiBadge").textContent = s.badge;
-      document.getElementById("hmiRuleTag").textContent = s.rule;
-      document.getElementById("easterEgg").className = "easter-egg " + s.eggCls;
-      document.getElementById("eggSub").textContent = s.eggSub;
-      const banner = document.getElementById("sysBanner");
-      banner.textContent = s.banner;
-      banner.classList.toggle("danger", Boolean(s.danger));
-      document.querySelectorAll("[data-hmi]").forEach((b) => b.classList.toggle("active", b === btn));
-    });
-  });
-
-  /* ---------- 5. AI Coach 3-Layer Explorer ---------- */
+  /* ---------- 4. Stage 03: AI Coach 3-Layer Explorer ---------- */
   const coachTabsEl = document.getElementById("coachTabs");
   const coachDetailEl = document.getElementById("coachDetail");
 
@@ -194,11 +187,8 @@
   if (coachTabsEl && DATA.coachLayers) {
     coachTabsEl.innerHTML = DATA.coachLayers.map((l, i) => `
       <button class="coach-tab ${i === 0 ? "active" : ""}" role="tab" aria-selected="${i === 0}" data-clayer="${i}">
-        <span>
-          <span class="coach-tab-num">${l.num}</span>
-          <span class="coach-tab-name" style="margin-left:8px">${l.name}</span>
-        </span>
-        <span class="coach-tab-role">${l.role}</span>
+        <span class="coach-tab-num">${l.num}</span>
+        <span>${l.name} · ${l.role}</span>
       </button>
     `).join("");
 
@@ -207,6 +197,121 @@
       if (btn) renderCoachLayer(Number(btn.dataset.clayer));
     });
     renderCoachLayer(0);
+  }
+
+  /* ---------- 5. Interactive Micro-Demos Mounted Inside Case Drawers ---------- */
+  const voiceOrder = ["idle", "listening", "speaking", "interrupted"];
+  let drawerVoiceIdx = 0;
+
+  function renderCaseMicroDemo(caseId) {
+    if (caseId === "daily-english") {
+      drawerVoiceIdx = 0;
+      const init = DATA.voiceStates.idle;
+      return `
+        <div class="drawer-sec">
+          <h3>交互微件试玩 · Live Voice 实时语音状态机</h3>
+          <div class="drawer-demo-box">
+            <div class="voice-stage">
+              <div class="voice-top">
+                <strong>Maya · 街角咖啡馆</strong>
+                <span class="mono" id="dVoiceTimer">${init.timer}</span>
+              </div>
+              <div class="voice-chips">
+                <span class="v-chip" id="dChip1">catch up</span>
+                <span class="v-chip" id="dChip2">no rush</span>
+                <span class="v-chip" id="dChip3">wind down</span>
+              </div>
+              <button class="orb-btn" id="dVoiceOrb" aria-label="切换实时语音模拟状态">
+                <span class="orb-bar"></span><span class="orb-bar"></span><span class="orb-bar"></span><span class="orb-bar"></span><span class="orb-bar"></span>
+              </button>
+              <div class="voice-caption" id="dVoiceCaption">${init.caption}</div>
+              <div class="voice-controls">
+                <button class="mini-btn active" data-dvstate="idle">待机</button>
+                <button class="mini-btn" data-dvstate="listening">我在说</button>
+                <button class="mini-btn" data-dvstate="speaking">Maya 说</button>
+                <button class="mini-btn" data-dvstate="interrupted">插话打断</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (caseId === "festival-hmi") {
+      const init = DATA.hmiStates.normal;
+      return `
+        <div class="drawer-sec">
+          <h3>交互微件试玩 · 系统事件仲裁器（复盘分析模型）</h3>
+          <div class="drawer-demo-box">
+            <div class="cockpit-screen">
+              <div class="cockpit-status">
+                <span>HMI COCKPIT · 相对层级示意</span>
+                <span id="dHmiRule">${init.rule}</span>
+              </div>
+              <div class="cockpit-stage">
+                <div class="easter-egg" id="dEasterEgg">
+                  <span class="egg-spark" aria-hidden="true"></span>
+                  <div>
+                    <strong style="display:block">节日彩蛋挂件</strong>
+                    <span style="opacity:0.75" id="dEggSub">${init.eggSub}</span>
+                  </div>
+                </div>
+                <div class="system-banner" id="dSysBanner">${init.banner}</div>
+              </div>
+              <div class="cockpit-dock">
+                <span>导航</span><span>空调 22°</span><span>音乐</span><span>控制中心</span>
+              </div>
+            </div>
+            <div class="hmi-actions" role="group" aria-label="触发车机事件模拟">
+              <button class="mini-btn active" data-dhmi="normal">轻量状态 · 继续</button>
+              <button class="mini-btn" data-dhmi="voice">语音唤醒 · 弱化</button>
+              <button class="mini-btn" data-dhmi="map">拖拽地图 · 暂停</button>
+              <button class="mini-btn" data-dhmi="sos">安全预警 · 终止</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return "";
+  }
+
+  function setDrawerVoiceState(key) {
+    const s = DATA.voiceStates[key];
+    if (!s) return;
+    drawerVoiceIdx = voiceOrder.indexOf(key);
+    const timer = document.getElementById("dVoiceTimer");
+    const cap = document.getElementById("dVoiceCaption");
+    const orb = document.getElementById("dVoiceOrb");
+    if (!timer || !cap || !orb) return;
+    timer.textContent = s.timer;
+    cap.textContent = s.caption;
+    orb.className = "orb-btn " + s.cls;
+    [1, 2, 3].forEach((n, i) => {
+      const el = document.getElementById("dChip" + n);
+      if (el) el.classList.toggle("hit", Boolean(s.chips[i]));
+    });
+    document.querySelectorAll("[data-dvstate]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.dvstate === key);
+    });
+  }
+
+  function setDrawerHmiState(key) {
+    const s = DATA.hmiStates[key];
+    if (!s) return;
+    const rule = document.getElementById("dHmiRule");
+    const egg = document.getElementById("dEasterEgg");
+    const sub = document.getElementById("dEggSub");
+    const banner = document.getElementById("dSysBanner");
+    if (!rule || !egg || !sub || !banner) return;
+    rule.textContent = s.rule;
+    egg.className = "easter-egg " + s.eggCls;
+    sub.textContent = s.eggSub;
+    banner.textContent = s.banner;
+    banner.classList.toggle("danger", Boolean(s.danger));
+    document.querySelectorAll("[data-dhmi]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.dhmi === key);
+    });
   }
 
   /* ---------- 6. Case Study Drawer & High-Res Lightbox ---------- */
@@ -292,9 +397,27 @@
       return;
     }
 
+    if (e.target.closest("#dVoiceOrb")) {
+      setDrawerVoiceState(voiceOrder[(drawerVoiceIdx + 1) % voiceOrder.length]);
+      return;
+    }
+
+    const dvBtn = e.target.closest("[data-dvstate]");
+    if (dvBtn) {
+      setDrawerVoiceState(dvBtn.dataset.dvstate);
+      return;
+    }
+
+    const dhmiBtn = e.target.closest("[data-dhmi]");
+    if (dhmiBtn) {
+      setDrawerHmiState(dhmiBtn.dataset.dhmi);
+      return;
+    }
+
     const caseBtn = e.target.closest("[data-case]");
     if (!caseBtn) return;
-    const c = DATA.cases[caseBtn.dataset.case];
+    const caseId = caseBtn.dataset.case;
+    const c = DATA.cases[caseId];
     if (!c) return;
 
     openDrawer(`
@@ -305,6 +428,7 @@
       <div class="drawer-facts">
         ${c.facts.map(([k, v]) => `<div><div class="fact-k">${k}</div><div class="fact-v">${v}</div></div>`).join("")}
       </div>
+      ${renderCaseMicroDemo(caseId)}
       ${renderGallery(c)}
       <div class="drawer-sec">
         <h3>01 / 问题与起点</h3>
@@ -337,7 +461,7 @@
       <div class="drawer-sec">
         <h3>为什么这样组织这份作品集</h3>
         <p>
-          相比把静态截图排成长图，我更希望面试官打开网站 15 秒内，既能快速扫完主力项目，又能亲手拖一下真实排版对比滑块、点一下实时语音状态机和系统事件仲裁器——直接摸到我的设计判断标准。
+          上半区让面试官 10 秒扫完主力产品与系统案例，点进去能直接玩对应微件、看实机大图；下半区做成安静的单一展台，一次只呈现一件独立小项目，保持整页一致的呼吸感。
         </p>
       </div>
       <div class="drawer-sec">
@@ -358,11 +482,8 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (!lightbox.hidden) {
-      closeLightbox();
-    } else if (!drawer.hidden) {
-      closeDrawer();
-    }
+    if (!lightbox.hidden) closeLightbox();
+    else if (!drawer.hidden) closeDrawer();
   });
 
   /* ---------- 7. Light / Dark Theme Toggle ---------- */
@@ -382,4 +503,6 @@
     const current = document.documentElement.getAttribute("data-theme");
     applyTheme(current === "light" ? "dark" : "light");
   });
+
+  switchStage("clean-reading");
 })();
