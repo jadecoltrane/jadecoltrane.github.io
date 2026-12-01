@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
+<defs><linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10213B"/><stop offset="1" stop-color="#193A66"/></linearGradient></defs>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#F3F6FC"/>
+<circle cx="1020" cy="0" r="260" fill="#E8EEFF"/>
+<circle cx="-20" cy="1400" r="285" fill="#EAF5F8"/>
+<text x="76" y="82" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#3468F5" text-anchor="start" letter-spacing="1.5">ENGLISH COACH  /  SYSTEM NOTES</text>
+<text x="1004" y="82" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#63738A" text-anchor="end" letter-spacing="0">02 / 07</text>
+<line x1="76" y1="112" x2="1004" y2="112" stroke="#DCE4F0" stroke-width="2"/>
+<text x="76" y="190" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#3468F5" text-anchor="start" letter-spacing="1">01  /  SYSTEM ARCHITECTURE</text>
+<text x="76" y="270" font-family="'Noto Sans CJK SC',sans-serif" font-size="52" font-weight="700" fill="#14243A"><tspan x="76" dy="0">不是把所有东西塞进 Project</tspan></text>
+<text x="78" y="354" font-family="'Noto Sans CJK SC',sans-serif" font-size="27" font-weight="400" fill="#63738A" text-anchor="start" letter-spacing="0">我把一个长期教练拆成三层：各自负责不同的事。</text>
+<rect x="76" y="445" width="928" height="205" rx="30" fill="#FFFFFF" stroke="#DCE4F0" stroke-width="2"/>
+<rect x="100" y="473" width="74" height="74" rx="20" fill="#EAF0FF"/>
+<text x="137" y="521" font-family="'Noto Sans CJK SC',sans-serif" font-size="25" font-weight="700" fill="#3468F5" text-anchor="middle" letter-spacing="0">01</text>
+<text x="205" y="515" font-family="'Noto Sans CJK SC',sans-serif" font-size="33" font-weight="700" fill="#14243A" text-anchor="start" letter-spacing="0">交互层</text>
+<text x="205" y="560" font-family="'Noto Sans CJK SC',sans-serif" font-size="23" font-weight="700" fill="#3468F5" text-anchor="start" letter-spacing="0">ChatGPT Project  +  Voice</text>
+<text x="205" y="607" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="400" fill="#63738A" text-anchor="start" letter-spacing="0">启动训练、实时对话，承载项目指令与参考资料。</text>
+<line x1="540" y1="650" x2="540" y2="684" stroke="#5C8BFF" stroke-width="4"/>
+<polygon points="530,676 550,676 540,693" fill="#5C8BFF"/>
+<rect x="76" y="690" width="928" height="205" rx="30" fill="#FFFFFF" stroke="#DCE4F0" stroke-width="2"/>
+<rect x="100" y="718" width="74" height="74" rx="20" fill="#E4F5F5"/>
+<text x="137" y="766" font-family="'Noto Sans CJK SC',sans-serif" font-size="25" font-weight="700" fill="#16858A" text-anchor="middle" letter-spacing="0">02</text>
+<text x="205" y="760" font-family="'Noto Sans CJK SC',sans-serif" font-size="33" font-weight="700" fill="#14243A" text-anchor="start" letter-spacing="0">规则层</text>
+<text x="205" y="805" font-family="'Noto Sans CJK SC',sans-serif" font-size="23" font-weight="700" fill="#16858A" text-anchor="start" letter-spacing="0">English-Coach  /  AGENTS + handbook</text>
+<text x="205" y="852" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="400" fill="#63738A" text-anchor="start" letter-spacing="0">定义怎么教：训练模式、纠错边界、复习与归档规则。</text>
+<line x1="540" y1="895" x2="540" y2="929" stroke="#5C8BFF" stroke-width="4"/>
+<polygon points="530,921 550,921 540,938" fill="#5C8BFF"/>
+<rect x="76" y="935" width="928" height="205" rx="30" fill="#FFFFFF" stroke="#DCE4F0" stroke-width="2"/>
+<rect x="100" y="963" width="74" height="74" rx="20" fill="#F0ECFF"/>
+<text x="137" y="1011" font-family="'Noto Sans CJK SC',sans-serif" font-size="25" font-weight="700" fill="#7956C9" text-anchor="middle" letter-spacing="0">03</text>
+<text x="205" y="1005" font-family="'Noto Sans CJK SC',sans-serif" font-size="33" font-weight="700" fill="#14243A" text-anchor="start" letter-spacing="0">状态层</text>
+<text x="205" y="1050" font-family="'Noto Sans CJK SC',sans-serif" font-size="23" font-weight="700" fill="#7956C9" text-anchor="start" letter-spacing="0">context  /  bank  /  logs</text>
+<text x="205" y="1097" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="400" fill="#63738A" text-anchor="start" letter-spacing="0">记录学到哪里、哪些表达待验证、下次优先练什么。</text>
+<rect x="76" y="1195" width="928" height="99" rx="24" fill="#10213B"/>
+<text x="108" y="1256" font-family="'Noto Sans CJK SC',sans-serif" font-size="25" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0">Project 是工作台；GitHub 是可迁移的规则与学习状态。</text>
+<line x1="76" y1="1346" x2="1004" y2="1346" stroke="#DCE4F0" stroke-width="2"/>
+<text x="76" y="1390" font-family="'Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#63738A" text-anchor="start" letter-spacing="1.2">A LONG-TERM LEARNING SYSTEM</text>
+<rect x="820" y="1377" width="18" height="10" rx="5" fill="#CBD5E4"/>
+<rect x="846" y="1377" width="18" height="10" rx="5" fill="#3468F5"/>
+<rect x="872" y="1377" width="18" height="10" rx="5" fill="#CBD5E4"/>
+<rect x="898" y="1377" width="18" height="10" rx="5" fill="#CBD5E4"/>
+<rect x="924" y="1377" width="18" height="10" rx="5" fill="#CBD5E4"/>
+<rect x="950" y="1377" width="18" height="10" rx="5" fill="#CBD5E4"/>
+<rect x="976" y="1377" width="18" height="10" rx="5" fill="#CBD5E4"/>
+</svg>

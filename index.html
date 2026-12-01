@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jade — UX &amp; AI Product Design · Craft</title>
+  <meta name="description" content="UX 与 AI 产品交互设计师作品集：主力产品与车载系统案例，以及可直接上手体验的排版、实时语音与人机协作协议活体标本。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111216'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Jade</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-link hide-sm" href="#work">主力案例</a>
+        <a class="nav-link hide-sm" href="#craft">活体标本</a>
+        <button class="nav-btn" id="btnAbout">关于</button>
+        <button class="nav-btn" id="btnTheme" aria-label="切换浅色与深色模式">深色剧场</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- CONFIDENT MINIMAL HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span>UX / AI Product Designer</span>
+        <span class="sep">·</span>
+        <span>MSc HCI</span>
+        <span class="sep">·</span>
+        <span>Shanghai · Open to 2027</span>
+      </div>
+      <h1>
+        设计安静、可控的数字产品，<br />
+        <em>也把日常灵感做成可触摸的物件。</em>
+      </h1>
+      <p class="hero-copy">
+        近 3 年车载系统与消费级体验设计背景，最近用 AI 辅助独立落地了实时语音口语产品 <strong>Daily English</strong>。上面是 10 秒可扫的深度案例，下面是 5 个来自真实仓库、可以直接上手试玩的互动小标本。
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#craft">先玩首页活体标本 ↓</a>
+        <a class="btn-secondary" href="#work">直奔 3 个主力案例</a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: SELECTED WORK -->
+    <section class="work-section" id="work" aria-label="主力案例">
+      <div class="sec-head">
+        <div class="sec-title">
+          <h2>Selected Work</h2>
+          <span>03 · 主力案例</span>
+        </div>
+        <span class="sec-hint">点击任意一行展开实机界面与决策摘要</span>
+      </div>
+
+      <div class="work-list">
+        <button class="work-item" data-case="daily-english">
+          <span class="work-num">01</span>
+          <div class="work-main">
+            <div class="work-name">
+              <span>Daily English</span>
+              <span class="work-badge primary">旗舰主案 · 6 张实机屏</span>
+            </div>
+            <div class="work-desc">从单用户练习页到带连续剧情、实时 AI 语音陪练与防积压调度的商业级英语口语产品。</div>
+          </div>
+          <div class="work-meta">
+            <span>产品定义 · UX/UI · 设计系统</span>
+            <span>2026 · React / Gemini Live</span>
+          </div>
+          <span class="work-arrow">→</span>
+        </button>
+
+        <button class="work-item" data-case="festival-hmi">
+          <span class="work-num">02</span>
+          <div class="work-main">
+            <div class="work-name">
+              <span>车机节日彩蛋系统规范</span>
+              <span class="work-badge">商业量产 · 6 节日复用</span>
+            </div>
+            <div class="work-desc">定义中控与副驾双屏彩蛋的叠加边界、相对层级与事件仲裁规则，支撑 4 团队并行落地。</div>
+          </div>
+          <div class="work-meta">
+            <span>交互规范 · 多屏事件规则</span>
+            <span>2025 · 车载 HMI</span>
+          </div>
+          <span class="work-arrow">→</span>
+        </button>
+
+        <button class="work-item" data-case="hmi-case03">
+          <span class="work-num">03</span>
+          <div class="work-main">
+            <div class="work-name">
+              <span>量产车机精选（天气跨屏 / 控制中心）</span>
+              <span class="work-badge">2026.12 脱敏重绘中</span>
+            </div>
+            <div class="work-desc">天气小窗多方案采纳上线、不同车型配置的槽位自动补位与跨功能控件一致性审查。</div>
+          </div>
+          <div class="work-meta">
+            <span>系统组件 · 多车型适配</span>
+            <span>2025–2026 · 车载 HMI</span>
+          </div>
+          <span class="work-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CRAFT & LIVE SPECIMENS -->
+    <section id="craft" aria-label="活体交互标本">
+      <div class="sec-head">
+        <div class="sec-title">
+          <h2>Craft &amp; Live Specimens</h2>
+          <span>05 · 仓库真实小项目与互动标本</span>
+        </div>
+        <span class="sec-hint">不是静态贴图——拖动、点击、换肤、点开看实机大图</span>
+      </div>
+
+      <div class="craft-grid">
+        <!-- SPECIMEN 1: Clean Reading REAL Obsidian Before/After Slider -->
+        <article class="specimen specimen--wide">
+          <div class="spec-head">
+            <div>
+              <h3 class="spec-title">Clean Reading · 实机排版对比标本</h3>
+              <p class="spec-sub">左右拖动中线，直接对比真实 Obsidian 改前默认样式与 Clean Reading</p>
+            </div>
+            <span class="live-pill">实机拖动对比</span>
+          </div>
+
+          <div class="spec-canvas">
+            <div class="cr-compare" id="crCompare" style="--split: 44%">
+              <div class="cr-img-layer cr-img-before" aria-hidden="true">
+                <img src="./assets/clean-reading/reading-before.jpg" alt="Obsidian 默认阅读样式实机截图" />
+              </div>
+              <div class="cr-img-layer cr-img-after">
+                <img src="./assets/clean-reading/reading-after.jpg" alt="Clean Reading 主题实机截图" />
+              </div>
+
+              <div class="cr-divider" aria-hidden="true"></div>
+              <div class="cr-handle" aria-hidden="true">↔</div>
+              <input
+                class="cr-range"
+                id="crSlider"
+                type="range"
+                min="8"
+                max="92"
+                value="44"
+                aria-label="左右拖动对比改前与 Clean Reading 实机排版效果"
+              />
+            </div>
+
+            <div class="cr-control-bar">
+              <span>← 改前默认样式</span>
+              <span id="crPercent" style="font-family:var(--font-mono)">Clean Reading 视野 56%</span>
+              <span>Clean Reading →</span>
+            </div>
+          </div>
+
+          <div class="spec-foot">
+            <span>单文件 CSS · 65% 栏宽 / 1.8 行距 · 含暗黑与表格图谱</span>
+            <button class="text-link" data-case="clean-reading">看 5 张实机与设计取舍 →</button>
+          </div>
+        </article>
+
+        <!-- SPECIMEN 2: Daily English Live Voice State Machine -->
+        <article class="specimen specimen--narrow">
+          <div class="spec-head">
+            <div>
+              <h3 class="spec-title">Live Voice · 实时语音状态机</h3>
+              <p class="spec-sub">点声波球或下方按钮，体验插话保字幕等真实交互细节</p>
+            </div>
+            <span class="live-pill" id="voiceBadge">待机</span>
+          </div>
+
+          <div class="spec-canvas">
+            <div class="voice-stage">
+              <div class="voice-top">
+                <strong>Maya · 街角咖啡馆</strong>
+                <span style="font-family:var(--font-mono)" id="voiceTimer">00:00</span>
+              </div>
+
+              <div class="voice-chips">
+                <span class="v-chip" id="chip1">catch up</span>
+                <span class="v-chip" id="chip2">no rush</span>
+                <span class="v-chip" id="chip3">wind down</span>
+              </div>
+
+              <button class="orb-btn" id="voiceOrb" aria-label="切换实时语音模拟状态">
+                <span class="orb-bar"></span>
+                <span class="orb-bar"></span>
+                <span class="orb-bar"></span>
+                <span class="orb-bar"></span>
+                <span class="orb-bar"></span>
+              </button>
+
+              <div class="voice-caption" id="voiceCaption">
+                点击蓝色声波球，体验 Daily English 里「监听 → 回复 → 插话安全落盘」的真实状态切换。
+              </div>
+
+              <div class="voice-controls">
+                <button class="mini-btn active" data-vstate="idle">待机</button>
+                <button class="mini-btn" data-vstate="listening">我在说</button>
+                <button class="mini-btn" data-vstate="speaking">Maya 说</button>
+                <button class="mini-btn" data-vstate="interrupted">插话打断</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-foot">
+            <span>来自 Daily English 旗舰主案</span>
+            <button class="text-link" data-case="daily-english">看 6 张实机截图 →</button>
+          </div>
+        </article>
+
+        <!-- SPECIMEN 3: 一页日常 AI Synthesis Process -->
+        <article class="specimen specimen--half">
+          <div class="spec-head">
+            <div>
+              <h3 class="spec-title">一页日常 · AI 编排「今日一读」</h3>
+              <p class="spec-sub">点生成按钮，看 AI 如何把两篇散落旧笔记合成今天的行动短文</p>
+            </div>
+            <span class="live-pill" id="aiGenBadge">AI 合成演示</span>
+          </div>
+
+          <div class="spec-canvas">
+            <div class="ai-synth" id="aiSynth">
+              <div class="synth-sources">
+                <span class="synth-chip" id="synthNoteA">[[散步时收集颜色]]</span>
+                <span class="synth-plus" aria-hidden="true">+</span>
+                <span class="synth-chip" id="synthNoteB">[[把灵感变成小实验]]</span>
+              </div>
+
+              <div class="synth-status" id="synthStatus">
+                <span class="synth-dot" id="synthDot" aria-hidden="true"></span>
+                <span id="synthStatusText">已关联 2 篇旧笔记 · 点下方按钮重演 AI 生成过程</span>
+              </div>
+
+              <div class="synth-output" id="synthOutput">
+                <div class="synth-title" id="synthTitle">把刚拍下的光影，变成今天的小实验</div>
+                <p class="synth-text" id="synthText"></p>
+                <div class="synth-action" id="synthAction">
+                  <strong>今日小事</strong>
+                  <span id="synthActionText"></span>
+                </div>
+              </div>
+
+              <div class="synth-controls">
+                <button class="mini-btn active" id="btnRunSynth">▶ 演示 AI 生成过程</button>
+                <button class="mini-btn" id="btnSwitchSynth">换一组旧笔记 (1/3)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-foot">
+            <span>Obsidian + AI 知识探索区 · 真实日用</span>
+            <button class="text-link" data-case="obsidian-home">看实机界面与全貌 →</button>
+          </div>
+        </article>
+
+        <!-- SPECIMEN 4: 车机节日彩蛋 Event Arbiter Simulator -->
+        <article class="specimen specimen--half">
+          <div class="spec-head">
+            <div>
+              <h3 class="spec-title">车机节日彩蛋 · 系统事件仲裁器</h3>
+              <p class="spec-sub">点不同车机事件，看彩蛋挂件如何按安全优先级自动让位</p>
+            </div>
+            <span class="live-pill" id="hmiBadge">继续播放</span>
+          </div>
+
+          <div class="spec-canvas">
+            <div class="hmi-sim">
+              <div class="cockpit-screen">
+                <div class="cockpit-status">
+                  <span>HMI COCKPIT · 相对层级示意</span>
+                  <span id="hmiRuleTag">策略：继续</span>
+                </div>
+
+                <div class="cockpit-stage">
+                  <div class="easter-egg" id="easterEgg">
+                    <span class="egg-spark" aria-hidden="true"></span>
+                    <div>
+                      <strong style="display:block">节日彩蛋挂件</strong>
+                      <span style="opacity:0.75" id="eggSub">轻动效播放中 · 不遮挡 Dock</span>
+                    </div>
+                  </div>
+                  <div class="system-banner" id="sysBanner">轻量状态更新 · 不遮挡挂件</div>
+                </div>
+
+                <div class="cockpit-dock">
+                  <span>导航</span>
+                  <span>空调 22°</span>
+                  <span>音乐</span>
+                  <span>控制中心</span>
+                </div>
+              </div>
+
+              <div class="hmi-actions" role="group" aria-label="触发车机事件模拟">
+                <button class="mini-btn active" data-hmi="normal">轻量状态 · 继续</button>
+                <button class="mini-btn" data-hmi="voice">语音唤醒 · 弱化</button>
+                <button class="mini-btn" data-hmi="map">拖拽地图 · 暂停</button>
+                <button class="mini-btn" data-hmi="sos">安全预警 · 终止</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-foot">
+            <span>6 节日复用规则 · 脱敏交互示意</span>
+            <button class="text-link" data-case="festival-hmi">看 3 张规范图解 →</button>
+          </div>
+        </article>
+
+        <!-- SPECIMEN 5: AI Coach 3-Layer Protocol Explorer -->
+        <article class="specimen specimen--full">
+          <div class="spec-head">
+            <div>
+              <h3 class="spec-title">AI Coach 协议 · 跨模型长期训练三层架构</h3>
+              <p class="spec-sub">不是写更长的 Prompt——点左侧三层架构，看 English Coach 与 UX Voice Coach 如何解耦交互、规则与状态</p>
+            </div>
+            <span class="live-pill">Markdown + Git 协议</span>
+          </div>
+
+          <div class="spec-canvas">
+            <div class="coach-explorer">
+              <div class="coach-tabs" id="coachTabs" role="tablist" aria-label="AI Coach 三层架构"></div>
+              <div class="coach-detail" id="coachDetail" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="spec-foot">
+            <span>真实双仓运行：English Coach &amp; UX Voice Coach（不含个人隐私记录）</span>
+            <button class="text-link" data-case="ai-coach">看 3 张架构矢量图 →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Jade · UX &amp; AI Product Design · 纯静态零外链，国内直连秒开</span>
+      <span>可直接部署至腾讯云 EdgeOne Makers / Cloudflare Pages</span>
+    </footer>
+  </main>
+
+  <!-- CASE & ABOUT DRAWER -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <span class="drawer-code" id="drawerCode">CASE 01</span>
+      <button class="nav-btn" id="drawerClose">关闭 ✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- HIGH-RES LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="lightboxCap"></span>
+      <button class="lightbox-close" id="lightboxClose">关闭预览 (Esc)</button>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

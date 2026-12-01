@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440">
+<defs><linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10213B"/><stop offset="1" stop-color="#193A66"/></linearGradient></defs>
+<rect x="0" y="0" width="1080" height="1440" rx="0" fill="#10213B"/>
+<circle cx="650" cy="370" r="350" fill="none" stroke="#172E52" stroke-width="3"/>
+<circle cx="650" cy="370" r="260" fill="none" stroke="#1A3A66" stroke-width="3"/>
+<circle cx="650" cy="370" r="170" fill="none" stroke="#204779" stroke-width="3"/>
+<text x="76" y="92" font-family="'Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#9DB9F5" text-anchor="start" letter-spacing="1.5">ENGLISH COACH  /  PERSONAL BUILD</text>
+<rect x="76" y="150" width="340" height="48" rx="24" fill="#1D3760"/>
+<text x="98" y="182" font-family="'Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#BBD0FF" text-anchor="start" letter-spacing="0">VOICE × PROJECT × GITHUB</text>
+<text x="76" y="330" font-family="'Noto Sans CJK SC',sans-serif" font-size="66" font-weight="700" fill="#FFFFFF"><tspan x="76" dy="0">我没有在给 AI</tspan><tspan x="76" dy="84">写一个更长的 Prompt。</tspan></text>
+<text x="76" y="525" font-family="'Noto Sans CJK SC',sans-serif" font-size="56" font-weight="700" fill="#BBD0FF"><tspan x="76" dy="0">我在搭一位</tspan><tspan x="76" dy="71">能持续训练我的英语 Coach。</tspan></text>
+<line x1="76" y1="710" x2="610" y2="710" stroke="#35547E" stroke-width="3"/>
+<text x="76" y="800" font-family="'Noto Sans CJK SC',sans-serif" font-size="31" font-weight="400" fill="#E4ECF9"><tspan x="76" dy="0">把一次语音对话，</tspan><tspan x="76" dy="48">变成有规则、有反馈、能接续的训练系统。</tspan></text>
+<rect x="76" y="1035" width="280" height="155" rx="24" fill="#1A3153" stroke="#31527C" stroke-width="2"/>
+<text x="100" y="1093" font-family="'Noto Sans CJK SC',sans-serif" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0">交互</text>
+<text x="100" y="1145" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="400" fill="#B4C6E4" text-anchor="start" letter-spacing="0">ChatGPT Project + Voice</text>
+<rect x="390" y="1035" width="280" height="155" rx="24" fill="#1A3153" stroke="#31527C" stroke-width="2"/>
+<text x="414" y="1093" font-family="'Noto Sans CJK SC',sans-serif" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0">规则</text>
+<text x="414" y="1145" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="400" fill="#B4C6E4" text-anchor="start" letter-spacing="0">Teaching Handbook</text>
+<rect x="704" y="1035" width="280" height="155" rx="24" fill="#1A3153" stroke="#31527C" stroke-width="2"/>
+<text x="728" y="1093" font-family="'Noto Sans CJK SC',sans-serif" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0">状态</text>
+<text x="728" y="1145" font-family="'Noto Sans CJK SC',sans-serif" font-size="17" font-weight="400" fill="#B4C6E4" text-anchor="start" letter-spacing="0">GitHub Learning Files</text>
+<text x="76" y="1306" font-family="'Noto Sans CJK SC',sans-serif" font-size="24" font-weight="700" fill="#AFC5E8" text-anchor="start" letter-spacing="0">不是让 AI 记住一切，而是让下一次训练有据可依。</text>
+<rect x="76" y="1370" width="928" height="14" rx="7" fill="#263D60"/>
+<rect x="76" y="1370" width="132" height="14" rx="7" fill="#5C8BFF"/>
+</svg>
