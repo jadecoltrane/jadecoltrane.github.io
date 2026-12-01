@@ -31,24 +31,23 @@ window.PORTFOLIO_DATA = {
     "festival-hmi": {
       code: "CASE 02 · 商业量产规范 · 2025",
       title: "车机节日彩蛋：多屏情感化与系统事件仲裁",
-      sub: "在中控与副驾双屏定义叠加边界、相对层级与事件响应规则，一套规范复用于春节、圣诞等 6 个节日，支撑 4 团队并行落地。",
+      sub: "在中控与副驾双屏定义叠加边界、相对层级与事件响应规则，一套规范面向春节、圣诞等 6 个节日统一规划，支撑 4 团队并行评审落地。",
       facts: [
         ["角色", "外部设计服务方 · 交互规范"],
         ["协作方", "3D / 动效 / 语音 / 开发"],
-        ["范围", "双屏载体分配 · 6 节日复用"]
+        ["范围", "双屏载体分配 · 面向 6 节日规划"]
       ],
       galleryLayout: "single",
       gallery: [
-        { src: "./assets/festival-hmi/layer-arbitration.svg", caption: "系统相对层级与四类事件响应（脱敏示意）" },
-        { src: "./assets/festival-hmi/decision-tree.svg", caption: "四级事件仲裁决策树（复盘分析模型）" },
-        { src: "./assets/festival-hmi/interaction-spec.svg", caption: "交互稿落地与热区退让规则（脱敏示意）" }
+        { src: "./assets/festival-hmi/layer-arbitration.svg", caption: "脱敏相对显示层级（2025 交付规范 · 不含内部 Z-index）" },
+        { src: "./assets/festival-hmi/interaction-spec.svg", caption: "壁纸与导航桌面核心交互连拍（脱敏交互线框）" }
       ],
       problem: "节日彩蛋要带来情绪惊喜，但车载座舱是强安全、高频多任务场景：绝不能遮挡安全提示、与语音抢注意力，或和地图拖拽手势打架。",
       decisions: [
         "建立相对显示层级：无条件让位于安全提示与系统状态，高于普通桌面内容，且不覆盖 Dock 与高频快捷区。",
         "定义触发、遮挡、弱化与退出条件，让 3D、动效、语音和开发团队按同一份规则并行交付，壁纸与导航两个动效桌面各完成十次负载检查。"
       ],
-      boundary: "明确口径：视觉动效非本人产出；原项目按「不打断/打断」二元落地，四级仲裁模型为个人复盘分析框架；图示均为脱敏交互示意，不含客户实屏或内部编号。"
+      boundary: "明确口径：视觉、动效表现与 3D 资产非本人产出；原项目按「不打断/打断」二元落地，四级仲裁模型为 2026 个人复盘分析框架；规范面向 6 个节日统一规划，离开项目后实际沿用情况不作声称；图示均已脱敏，不含客户实屏或内部编号。"
     },
 
     "hmi-case03": {
@@ -202,35 +201,51 @@ window.PORTFOLIO_DATA = {
 
   hmiStates: {
     normal: {
-      badge: "继续播放",
-      rule: "策略：继续",
-      eggCls: "",
-      eggSub: "轻动效播放中 · 不遮挡 Dock",
-      banner: "轻量状态更新 · 不遮挡挂件",
-      danger: false
-    },
-    voice: {
-      badge: "弱化静默",
-      rule: "策略：弱化",
-      eggCls: "state-weak",
-      eggSub: "暂停动效 · 保留静态挂件 · 播完不重播",
-      banner: "语音助手唤醒中 · 降低视觉竞争",
+      rule: "L1 · 策略：继续",
+      status: "彩蛋正常运行 · Dock 零侵入",
+      eventCls: "hmi-bp-event",
+      eventText: "轻量状态更新 · 不遮挡挂件",
+      eggCls: "hmi-bp-widget",
+      eggSub: "轻动效播放 · 仅单热区",
+      passBody: "同步延展节日背景氛围，无额外交互热区。",
+      passStatus: "状态：联屏同步中",
+      explain: "Toast 或轻提示出现时不与挂件竞争注意力，彩蛋保持当前状态继续执行，无需恢复。",
       danger: false
     },
     map: {
-      badge: "暂停保进度",
-      rule: "策略：暂停",
-      eggCls: "state-paused",
-      eggSub: "停止动效与热区 · 回到桌面后恢复",
-      banner: "用户拖拽地图 · 防止手势打架",
+      rule: "L2 · 策略：弱化（让注意力）",
+      status: "半透明不可点击 · 防手势误触",
+      eventCls: "hmi-bp-event",
+      eventText: "驾驶者正在拖动地图 / 操作控件",
+      eggCls: "hmi-bp-widget weak",
+      eggSub: "半透明弱化 · 屏蔽点击",
+      passBody: "主屏地图操作期间，副屏背景保持静默不抢视觉。",
+      passStatus: "状态：静默保持",
+      explain: "操作地图时降低彩蛋视觉权重并锁死点击热区，操作结束后恢复静默态，不自动重播。",
+      danger: false
+    },
+    voice: {
+      rule: "L3 · 策略：暂停（让屏幕）",
+      status: "停动效保进度 · 原桌面可恢复",
+      eventCls: "hmi-bp-event voice",
+      eventText: "语音 GUI 浮层唤醒中 · 覆盖交互区",
+      eggCls: "hmi-bp-widget paused",
+      eggSub: "已暂停 · 保留进度",
+      passBody: "主屏语音交互期间暂停联屏动效，等待语音退场。",
+      passStatus: "状态：已暂停等待恢复",
+      explain: "语音浮层实际会遮挡挂件，挂件停止动效与响应并保留进度；仍在原桌面时恢复执行。",
       danger: false
     },
     sos: {
-      badge: "立即终止",
-      rule: "策略：终止",
-      eggCls: "state-killed",
-      eggSub: "已隐藏并清除状态",
-      banner: "SOS / 安全预警 · 最高层级无条件覆盖",
+      rule: "L4 · 策略：终止（清状态）",
+      status: "安全红线 · 双屏无条件让路",
+      eventCls: "hmi-bp-event sos",
+      eventText: "SOS / 热失控 / AVM 安全预警 · 最高层级接管",
+      eggCls: "hmi-bp-widget killed",
+      eggSub: "已清除状态",
+      passBody: "应急安全事件触发，副驾屏同步撤掉节日氛围层。",
+      passStatus: "状态：双屏统一清屏让路",
+      explain: "安全与紧急系统事件无条件压过一切界面，彩蛋立即隐藏并清除本次状态，不自动续播。",
       danger: true
     }
   },

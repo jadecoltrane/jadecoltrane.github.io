@@ -241,33 +241,58 @@
       const init = DATA.hmiStates.normal;
       return `
         <div class="drawer-sec">
-          <h3>交互微件试玩 · 系统事件仲裁器（复盘分析模型）</h3>
-          <div class="drawer-demo-box">
-            <div class="cockpit-screen">
-              <div class="cockpit-status">
-                <span>HMI COCKPIT · 相对层级示意</span>
-                <span id="dHmiRule">${init.rule}</span>
-              </div>
-              <div class="cockpit-stage">
-                <div class="easter-egg" id="dEasterEgg">
-                  <span class="egg-spark" aria-hidden="true"></span>
-                  <div>
-                    <strong style="display:block">节日彩蛋挂件</strong>
-                    <span style="opacity:0.75" id="dEggSub">${init.eggSub}</span>
+          <h3>交互微件试玩 · 系统事件仲裁示意（2026 复盘模型）</h3>
+          <div class="hmi-bp-box">
+            <div class="hmi-bp-top">
+              <span id="dHmiRule" class="hmi-bp-rule">${init.rule}</span>
+              <span id="dHmiStatus" class="hmi-bp-status">${init.status}</span>
+            </div>
+            <div class="hmi-bp-screens">
+              <div class="hmi-bp-screen">
+                <div class="hmi-bp-statusbar">
+                  <span>状态栏 · 动效禁区</span>
+                  <span>10:08 · D</span>
+                </div>
+                <div class="hmi-bp-main">
+                  <svg class="hmi-bp-map" viewBox="0 0 360 130" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M12 115 L125 66 L228 76 L345 18" fill="none" stroke="currentColor" stroke-width="4" opacity="0.22"/>
+                    <path d="M90 6 L112 124 M236 6 L254 124" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.12"/>
+                  </svg>
+                  <div class="${init.eventCls}" id="dSysBanner">${init.eventText}</div>
+                  <div class="${init.eggCls}" id="dEasterEgg">
+                    <strong>节日彩蛋挂件</strong>
+                    <span id="dEggSub">${init.eggSub}</span>
                   </div>
                 </div>
-                <div class="system-banner" id="dSysBanner">${init.banner}</div>
+                <div class="hmi-bp-dock">
+                  <span>导航</span><span>空调 22°</span><span>媒体</span><em>DOCK 保护区</em>
+                </div>
               </div>
-              <div class="cockpit-dock">
-                <span>导航</span><span>空调 22°</span><span>音乐</span><span>控制中心</span>
+              <div class="hmi-bp-screen hmi-bp-passenger">
+                <div class="hmi-bp-pass-top">PASSENGER · 副驾联屏</div>
+                <div class="hmi-bp-pass-body" id="dPassBody">${init.passBody}</div>
+                <div class="hmi-bp-pass-status" id="dPassStatus">${init.passStatus}</div>
               </div>
             </div>
-            <div class="hmi-actions" role="group" aria-label="触发车机事件模拟">
-              <button class="mini-btn active" data-dhmi="normal">轻量状态 · 继续</button>
-              <button class="mini-btn" data-dhmi="voice">语音唤醒 · 弱化</button>
-              <button class="mini-btn" data-dhmi="map">拖拽地图 · 暂停</button>
-              <button class="mini-btn" data-dhmi="sos">安全预警 · 终止</button>
+            <div class="hmi-bp-tabs" role="group" aria-label="触发车机事件模拟">
+              <button class="hmi-bp-tab active" data-dhmi="normal">
+                <span class="t-lvl">L1 · 继续</span>
+                <span class="t-name">轻量状态</span>
+              </button>
+              <button class="hmi-bp-tab" data-dhmi="map">
+                <span class="t-lvl">L2 · 弱化</span>
+                <span class="t-name">拖动地图</span>
+              </button>
+              <button class="hmi-bp-tab" data-dhmi="voice">
+                <span class="t-lvl">L3 · 暂停</span>
+                <span class="t-name">语音唤醒</span>
+              </button>
+              <button class="hmi-bp-tab" data-dhmi="sos">
+                <span class="t-lvl">L4 · 终止</span>
+                <span class="t-name">安全预警</span>
+              </button>
             </div>
+            <div class="hmi-bp-explain" id="dHmiExplain">${init.explain}</div>
           </div>
         </div>
       `;
@@ -300,15 +325,30 @@
     const s = DATA.hmiStates[key];
     if (!s) return;
     const rule = document.getElementById("dHmiRule");
+    const status = document.getElementById("dHmiStatus");
     const egg = document.getElementById("dEasterEgg");
     const sub = document.getElementById("dEggSub");
     const banner = document.getElementById("dSysBanner");
+    const passBody = document.getElementById("dPassBody");
+    const passStatus = document.getElementById("dPassStatus");
+    const explain = document.getElementById("dHmiExplain");
     if (!rule || !egg || !sub || !banner) return;
     rule.textContent = s.rule;
-    egg.className = "easter-egg " + s.eggCls;
+    rule.classList.toggle("danger", Boolean(s.danger));
+    if (status) {
+      status.textContent = s.status;
+      status.classList.toggle("danger", Boolean(s.danger));
+    }
+    egg.className = s.eggCls;
     sub.textContent = s.eggSub;
-    banner.textContent = s.banner;
-    banner.classList.toggle("danger", Boolean(s.danger));
+    banner.className = s.eventCls;
+    banner.textContent = s.eventText;
+    if (passBody) passBody.textContent = s.passBody;
+    if (passStatus) {
+      passStatus.textContent = s.passStatus;
+      passStatus.classList.toggle("danger", Boolean(s.danger));
+    }
+    if (explain) explain.textContent = s.explain;
     document.querySelectorAll("[data-dhmi]").forEach((b) => {
       b.classList.toggle("active", b.dataset.dhmi === key);
     });
