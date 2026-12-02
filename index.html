@@ -158,13 +158,13 @@
           </span>
           <div class="work-main">
             <div class="work-name">
-              <span>量产车机精选（天气跨屏 / 控制中心）</span>
-              <span class="work-badge amber">2026.12 脱敏重绘中</span>
+              <span>时间天气组件跨屏适配</span>
+              <span class="work-badge amber">商业量产 · 双端上线 + 交互微件</span>
             </div>
-            <div class="work-desc">天气小窗多方案采纳上线、不同车型配置的槽位自动补位与跨功能控件一致性审查。</div>
+            <div class="work-desc">单屏到长联屏三方案比选，拆分独立组件获评审采纳上线，补齐辅助信息 2 项上限防错与权限分离。</div>
           </div>
           <div class="work-meta">
-            <span>系统组件 · 多车型适配</span>
+            <span>跨屏组件 · 多方案取舍</span>
             <span>2025–2026 · 车载 HMI</span>
           </div>
           <span class="work-arrow">→</span>
@@ -172,19 +172,19 @@
       </div>
     </section>
 
-    <!-- SECTION 2: SINGLE-FOCUS SIDE PROJECTS STAGE -->
-    <section class="craft-section" id="craft" aria-label="独立小项目展台">
+    <!-- SECTION 2: SINGLE-FOCUS SIDE PROJECTS & AUDIT STAGE -->
+    <section class="craft-section" id="craft" aria-label="专项探索与独立小项目展台">
       <div class="sec-head">
         <div class="sec-title">
           <h2>Side Projects &amp; Craft</h2>
-          <span>03 · 独立小项目展台</span>
+          <span>04 · 专项探索与独立小项目</span>
         </div>
         <span class="sec-hint">左侧拨选，右侧一次安静体验一件作品</span>
       </div>
 
       <div class="showcase">
         <!-- Ceramic Index Rail -->
-        <div class="ceramic-chassis showcase-rail" role="tablist" aria-label="切换独立小项目">
+        <div class="ceramic-chassis showcase-rail" role="tablist" aria-label="切换专项探索与独立小项目">
           <button class="rail-item active" role="tab" aria-selected="true" data-stage="clean-reading">
             <span class="led-dot led-cobalt" aria-hidden="true"></span>
             <span class="rail-num">01</span>
@@ -209,6 +209,15 @@
             <span class="rail-text">
               <span class="rail-title">AI Coach 协议</span>
               <span class="rail-sub">跨模型长期训练三层架构</span>
+            </span>
+          </button>
+
+          <button class="rail-item" role="tab" aria-selected="false" data-stage="control-audit">
+            <span class="led-dot led-crimson" aria-hidden="true"></span>
+            <span class="rail-num">04</span>
+            <span class="rail-text">
+              <span class="rail-title">控制中心规范审查</span>
+              <span class="rail-sub">现存问题 vs 优化方向演示</span>
             </span>
           </button>
 
@@ -315,6 +324,24 @@
               <div class="coach-stage">
                 <div class="coach-pills" id="coachTabs" role="tablist" aria-label="AI Coach 三层架构"></div>
                 <div class="coach-detail" id="coachDetail" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 04: Control Center Consistency Audit (Before vs After) -->
+          <div class="stage-panel" id="panel-control-audit" role="tabpanel" hidden>
+            <div class="stage-meta">
+              <div>
+                <h3>控制中心 · 现存问题 vs 优化方向</h3>
+                <p>横向对照 9 项控件与面板分叉，点选下方标签直接上手对比改前与提案差异。</p>
+              </div>
+              <span class="stage-tag">2026 主动审查提案</span>
+            </div>
+
+            <div class="stage-frame ceramic-well">
+              <div class="audit-stage">
+                <div class="audit-tabs" id="auditTabs" role="tablist" aria-label="控制中心现存问题与优化演示"></div>
+                <div class="audit-arena" id="auditArena" aria-live="polite"></div>
               </div>
             </div>
           </div>

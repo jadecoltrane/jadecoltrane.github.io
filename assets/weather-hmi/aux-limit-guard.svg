@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="960" height="360" rx="16" fill="#F6F8FB"/>
+
+  <text x="32" y="36" fill="#B45309" font-size="12" font-weight="700" class="mono">SCHEME 02 · MAX 2 AUXILIARY GUARDRAIL &amp; PERMISSION BOUNDARY</text>
+  <text x="928" y="36" text-anchor="end" fill="#8A92A0" font-size="11.5">脱敏交互线框 · 还原原始拦截提示</text>
+
+  <!-- Left Screen Mock -->
+  <g transform="translate(32, 56)">
+    <rect x="0" y="0" width="596" height="276" rx="14" fill="#E8ECF2" stroke="#D5DCE6"/>
+    <rect x="8" y="8" width="580" height="260" rx="9" fill="#FFFFFF" stroke="#DCE2EC"/>
+
+    <!-- Top Alert Toast -->
+    <rect x="106" y="22" width="384" height="38" rx="9" fill="#FDF2F1" stroke="#EBBDB9" stroke-width="1.4"/>
+    <circle cx="128" cy="41" r="8" fill="#C83A32"/>
+    <text x="128" y="45" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">!</text>
+    <text x="146" y="45" fill="#C83A32" font-size="13" font-weight="700">你必须移除一个辅助信息才能添加</text>
+
+    <!-- Desktop Preview -->
+    <text x="298" y="100" text-anchor="middle" fill="#161922" font-size="24" font-weight="700">06/18  08:30</text>
+    <rect x="160" y="112" width="130" height="26" rx="6" fill="#FEF7EC" stroke="#F0CFA0"/>
+    <text x="225" y="129" text-anchor="middle" fill="#B45309" font-size="11" font-weight="600">26°C · 多云</text>
+    <rect x="306" y="112" width="130" height="26" rx="6" fill="#FEF7EC" stroke="#F0CFA0"/>
+    <text x="371" y="129" text-anchor="middle" fill="#B45309" font-size="11" font-weight="600">周四 · 六月十八</text>
+
+    <!-- Selector Panel -->
+    <rect x="26" y="152" width="544" height="98" rx="10" fill="#F5F7FA" stroke="#DCE2EC"/>
+    <text x="42" y="172" fill="#8A92A0" font-size="10.5" font-weight="600">辅助信息（已选 2 / 2）</text>
+
+    <rect x="42" y="182" width="122" height="48" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+    <text x="54" y="210" fill="#161922" font-size="12" font-weight="600">当地天气</text>
+    <rect x="136" y="197" width="18" height="18" rx="4" fill="#B45309"/>
+    <text x="145" y="210" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">✓</text>
+
+    <rect x="174" y="182" width="122" height="48" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+    <text x="184" y="210" fill="#161922" font-size="11.5" font-weight="600">日期与星期</text>
+    <rect x="268" y="197" width="18" height="18" rx="4" fill="#B45309"/>
+    <text x="277" y="210" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">✓</text>
+
+    <rect x="306" y="182" width="122" height="48" rx="7" fill="#FDF2F1" stroke="#C83A32" stroke-width="1.6"/>
+    <text x="318" y="210" fill="#C83A32" font-size="12" font-weight="700">海拔高度</text>
+    <circle cx="404" cy="206" r="9" fill="none" stroke="#C83A32" stroke-width="1.6" stroke-dasharray="3 2"/>
+    <circle cx="404" cy="206" r="3" fill="#C83A32"/>
+
+    <rect x="438" y="182" width="116" height="48" rx="7" fill="#FFFFFF" stroke="#DCE2EC"/>
+    <text x="450" y="210" fill="#8A92A0" font-size="12">方位信息</text>
+  </g>
+
+  <!-- Right Annotations -->
+  <g transform="translate(652, 56)">
+    <rect x="0" y="0" width="276" height="128" rx="12" fill="#FFFFFF" stroke="#DCE2EC"/>
+    <rect x="0" y="0" width="4" height="128" rx="2" fill="#C83A32"/>
+    <text x="18" y="28" fill="#C83A32" font-size="13" font-weight="700">上限防错：保留已选，不静默替换</text>
+    <text x="18" y="54" fill="#525966" font-size="12">辅助信息达到 2 项上限后，尝试点</text>
+    <text x="18" y="74" fill="#525966" font-size="12">选第 3 项时弹出明确提示，保持当</text>
+    <text x="18" y="94" fill="#525966" font-size="12">前已选内容不变，避免误清配置。</text>
+
+    <rect x="0" y="148" width="276" height="128" rx="12" fill="#FEF7EC" stroke="#F0CFA0"/>
+    <rect x="0" y="148" width="4" height="128" rx="2" fill="#B45309"/>
+    <text x="18" y="176" fill="#B45309" font-size="13" font-weight="700">权限归因：定位未授权独立处理</text>
+    <text x="18" y="202" fill="#525966" font-size="12">未授予定位权限时直接进入授权引</text>
+    <text x="18" y="222" fill="#525966" font-size="12">导，不把权限缺失误报为天气数据</text>
+    <text x="18" y="242" fill="#525966" font-size="12">加载失败，减少无意义重试。</text>
+  </g>
+</svg>

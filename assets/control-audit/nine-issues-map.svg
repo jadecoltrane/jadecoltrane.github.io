@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="960" height="400" rx="16" fill="#F6F8FB"/>
+
+  <text x="32" y="36" fill="#C83A32" font-size="12" font-weight="700" class="mono">CONTROL CENTER AUDIT · 9 STRUCTURAL ISSUES (2026 PROPOSAL)</text>
+  <text x="928" y="36" text-anchor="end" fill="#8A92A0" font-size="11.5">横向状态矩阵对照 · 功能名称全部抽象脱敏</text>
+
+  <!-- 4 Issue Cluster Cards -->
+  <g transform="translate(32, 58)">
+    <!-- Cluster 1 -->
+    <rect x="0" y="0" width="438" height="148" rx="12" fill="#FFFFFF" stroke="#DCE2EC"/>
+    <text x="18" y="28" fill="#C83A32" font-size="11" font-weight="700" class="mono">P-01 / P-03 · 模型选型冲突</text>
+    <text x="18" y="52" fill="#161922" font-size="15" font-weight="700">同类功能建成不同控件，分段与多模职责重叠</text>
+    <text x="18" y="78" fill="#525966" font-size="12">同样控制舱内部件，有的做单次按钮（点完复位），</text>
+    <text x="18" y="98" fill="#525966" font-size="12">有的做完整状态机；分段选择与多模切换缺选型边界。</text>
+    <rect x="18" y="112" width="402" height="24" rx="6" fill="#FEF2F2"/>
+    <text x="28" y="128" fill="#C83A32" font-size="11" font-weight="600">→ 提案：用「关掉后会持续保持吗」查选型决策表定控件</text>
+
+    <!-- Cluster 2 -->
+    <rect x="458" y="0" width="438" height="148" rx="12" fill="#FFFFFF" stroke="#DCE2EC"/>
+    <text x="476" y="28" fill="#C83A32" font-size="11" font-weight="700" class="mono">P-02 / P-04 / P-05 / P-08 · 状态与通道残缺</text>
+    <text x="476" y="52" fill="#161922" font-size="15" font-weight="700">单通道编码、命名割裂、按钮空设成功态</text>
+    <text x="476" y="78" fill="#525966" font-size="12">部分控件只靠文案或底色区分；同态多词；滑条缺多态；</text>
+    <text x="476" y="98" fill="#525966" font-size="12">控件规范内仅定义视觉，缺少车载盲操所需的触觉与音效。</text>
+    <rect x="476" y="112" width="402" height="24" rx="6" fill="#FEF2F2"/>
+    <text x="486" y="128" fill="#C83A32" font-size="11" font-weight="600">→ 提案：图标+底色双通道 · 生效态即持续回显 · 补触听觉</text>
+
+    <!-- Cluster 3 -->
+    <rect x="0" y="166" width="438" height="148" rx="12" fill="#FFFFFF" stroke="#DCE2EC"/>
+    <text x="18" y="194" fill="#C83A32" font-size="11" font-weight="700" class="mono">P-06 / P-07 · 异常与禁用真空</text>
+    <text x="18" y="218" fill="#161922" font-size="15" font-weight="700">加载只写出现不管失败，禁用只灰化不说原因</text>
+    <text x="18" y="244" fill="#525966" font-size="12">定义 >500ms 加载态，却未定义总线失败或超时回退；</text>
+    <text x="18" y="264" fill="#525966" font-size="12">禁用态只写「功能失效」，驾驶者不知需换挡还是上电。</text>
+    <rect x="18" y="278" width="402" height="24" rx="6" fill="#FEF2F2"/>
+    <text x="28" y="294" fill="#C83A32" font-size="11" font-weight="600">→ 提案：补齐超时失败态与重试 · 禁用写明条件与恢复方式</text>
+
+    <!-- Cluster 4 -->
+    <rect x="458" y="166" width="438" height="148" rx="12" fill="#FFFFFF" stroke="#DCE2EC"/>
+    <text x="476" y="194" fill="#C83A32" font-size="11" font-weight="700" class="mono">P-09 · 面板级一致性跳变</text>
+    <text x="476" y="218" fill="#161922" font-size="15" font-weight="700">对齐方式随内容量跳变，破坏盲操肌肉记忆</text>
+    <text x="476" y="244" fill="#525966" font-size="12">不满一屏居中、超过一屏居左：用户删掉一张常用卡片，</text>
+    <text x="476" y="264" fill="#525966" font-size="12">整屏按钮坐标同时漂移，伸手盲操的记忆瞬间失效。</text>
+    <rect x="476" y="278" width="402" height="24" rx="6" fill="#FEF2F2"/>
+    <text x="486" y="294" fill="#C83A32" font-size="11" font-weight="600">→ 提案：固定左对齐网格锚点，增删卡片不改变整体对齐</text>
+  </g>
+</svg>
